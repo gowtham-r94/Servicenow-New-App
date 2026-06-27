@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceNow Simple App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>ServiceNow Simple App</h1>
+      <p>Manage incidents and changes with dashboard and incident reports.</p>
+    </div>
+  </header>
+
+  <nav class="app-nav">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="incidents">Incidents</button>
+    <button data-view="changes">Changes</button>
+    <button data-view="reports">Incident Reports</button>
+  </nav>
+
+  <main class="app-main">
+    <section id="dashboard" class="view-section active">
+      <div class="summary-cards" id="dashboardCards"></div>
+      <div class="panel-row">
+        <div class="panel">
+          <h2>Recent Incidents</h2>
+          <table class="data-table" id="recentIncidentsTable">
+            <thead>
+              <tr><th>Number</th><th>Short Description</th><th>Status</th><th>Priority</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Recent Changes</h2>
+          <table class="data-table" id="recentChangesTable">
+            <thead>
+              <tr><th>Number</th><th>Type</th><th>Status</th><th>Risk</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="incidents" class="view-section">
+      <div class="panel">
+        <h2>Create Incident</h2>
+        <form id="incidentForm" class="form-grid">
+          <label>Short Description<input name="shortDescription" required></label>
+          <label>Category<select name="category"><option>Software</option><option>Hardware</option><option>Network</option><option>Service</option></select></label>
+          <label>Priority<select name="priority"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></label>
+          <label>Status<select name="status"><option>New</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></label>
+          <label>Assigned To<input name="assignedTo"></label>
+          <div class="form-actions">
+            <button type="submit">Add Incident</button>
+            <button type="button" id="resetIncident">Reset</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Incident List</h2>
+        <table class="data-table" id="incidentTable">
+          <thead>
+            <tr><th>Number</th><th>Description</th><th>Category</th><th>Priority</th><th>Status</th><th>Assigned</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="changes" class="view-section">
+      <div class="panel">
+        <h2>Create Change</h2>
+        <form id="changeForm" class="form-grid">
+          <label>Short Description<input name="shortDescription" required></label>
+          <label>Change Type<select name="changeType"><option>Standard</option><option>Emergency</option><option>Normal</option></select></label>
+          <label>Risk<select name="risk"><option>Low</option><option>Medium</option><option>High</option></select></label>
+          <label>Status<select name="status"><option>Planned</option><option>In Progress</option><option>Implemented</option><option>Closed</option></select></label>
+          <label>Assigned To<input name="assignedTo"></label>
+          <label>Planned Start<input type="date" name="startDate"></label>
+          <label>Planned End<input type="date" name="endDate"></label>
+          <div class="form-actions">
+            <button type="submit">Add Change</button>
+            <button type="button" id="resetChange">Reset</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Change List</h2>
+        <table class="data-table" id="changeTable">
+          <thead>
+            <tr><th>Number</th><th>Description</th><th>Type</th><th>Risk</th><th>Status</th><th>Assigned</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reports" class="view-section">
+      <div class="panel">
+        <h2>Incident Reports</h2>
+        <div class="report-grid">
+          <div class="report-card">
+            <h3>By Status</h3>
+            <div id="statusReport"></div>
+          </div>
+          <div class="report-card">
+            <h3>By Priority</h3>
+            <div id="priorityReport"></div>
+          </div>
+          <div class="report-card full-width">
+            <h3>By Category</h3>
+            <div id="categoryReport"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>ServiceNow simple application demo. Use this app to simulate incident and change tracking.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
